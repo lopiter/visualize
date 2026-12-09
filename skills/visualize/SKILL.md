@@ -1,17 +1,17 @@
 ---
 name: visualize
 description: >
-  Create beautiful, self-contained HTML visualizations from any content or idea.
-  Use for: slide decks, presentations, infographics, dashboards, flowcharts, diagrams,
-  timelines, comparison tables, data visualizations, landing pages, one-pagers, org charts,
-  mind maps, process flows, kanban boards, report summaries, or any visual that helps
-  humans digest information faster. Trigger on requests like "visualize this," "make a deck,"
-  "create a slide," "build an infographic," "show me a dashboard," "make this visual,"
-  or any request to present information in a visual HTML format.
+  Create a self-contained, single-file HTML visualization (HTML slides, dashboard,
+  infographic, diagram, timeline or chart) that loads only pinned, integrity-checked
+  libraries from cdn.jsdelivr.net under a strict Content Security Policy.
+  Use ONLY when the user explicitly asks to "visualize" something or explicitly asks
+  for an HTML output, e.g. "visualize this", "HTML 시각화", "HTML 인포그래픽",
+  "HTML 대시보드", "HTML 슬라이드", "make an HTML dashboard", "build an HTML slide deck".
+  Do not trigger for generic deck, slide or dashboard requests that do not ask for HTML.
 license: MIT
 metadata:
-  author: careerhackeralex
-  version: 0.3.0
+  author: lolopiter
+  version: 0.5.0
   category: document-creation
   tags: [visualization, html, slides, dashboard, infographic]
 ---
@@ -22,34 +22,31 @@ Turn any idea, data, or content into a stunning single-file HTML visualization.
 
 ## After Creating a File
 
-**Always do BOTH of these after writing the HTML file:**
-
-1. **Auto-open in browser:** Run `open <filename>.html` (macOS) or `xdg-open <filename>.html` (Linux) so the user sees it immediately
-2. **Return the file path as a clickable URL:** Include `file://<absolute-path>` in your response so the user can click to open it
+After saving the HTML file, **only report where it is**: give its absolute path as a clickable `file://<absolute-path>` link. **Never open the file with a shell command** (no OS file-opener, no browser launch, no other command) — the user opens it themselves.
 
 Example response after creation:
 ```
-Created your visualization! Opening in browser now...
+Created your visualization:
 📄 file:///Users/you/project/my-dashboard.html
 ```
 
 ## Critical Requirements (NON-NEGOTIABLE)
 
-⚠️ **EVALUATION FAILURE GUARANTEED WITHOUT THESE 8 ELEMENTS** ⚠️
+Every file MUST include all of the following elements.
 
 **EVERY file MUST start from the skeleton template in [references/skeleton.md](references/skeleton.md) — copy the ENTIRE template, then add your content.**
 
-1. **CSS Custom Properties:** Exact names required: `--bg, --surface, --surface-hover, --border, --text, --text-secondary, --accent, --accent-secondary, --positive, --negative, --warning` — NO other names (not --bg-primary, not --text-primary). **CRITICAL:** These exact property names are required for evaluation system compatibility.
-2. **Utility Menu System (MANDATORY):** Complete `.viz-menu` element with `.viz-menu-toggle` button, `.viz-menu-dropdown` container, download PNG button (`onclick="downloadImage()"`), print button (`onclick="window.print()"`), and html-to-image CDN script (`<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>`). **EVALUATION CRITICAL:** Menu system is automatically checked and WILL CAUSE FAILURES if missing.
-3. **Theme Classes (EVALUATION CRITICAL):** Must explicitly define BOTH `.theme-light` and `.theme-dark` classes in stylesheet with complete custom property definitions. **EXAMPLE REQUIRED:**
+1. **CSS Custom Properties:** Exact names required: `--bg, --surface, --surface-hover, --border, --text, --text-secondary, --accent, --accent-secondary, --positive, --negative, --warning` — NO other names (not --bg-primary, not --text-primary). These exact names MUST be used: the skeleton, menu, theme toggle and chart patterns all depend on them.
+2. **Utility Menu System (MANDATORY):** Complete `.viz-menu` element with `.viz-menu-toggle` button, `.viz-menu-dropdown` container, download PNG button (`onclick="downloadImage()"`), print button (`onclick="window.print()"`), and the html-to-image script exactly as in the skeleton (`<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" integrity="sha384-UbfRVKN3/elS1r7JcK2FhmPP+KlJ4CvYwbyYD7tH+uTkbT9bNJr9eJeQ0FoFbAgz" crossorigin="anonymous"></script>`). Every file MUST include the complete menu.
+3. **Theme Classes:** MUST explicitly define BOTH `.theme-light` and `.theme-dark` classes in stylesheet with complete custom property definitions. Example:
 ```css
 :root { /* base properties */ }
 .theme-light { --bg: #ffffff; --surface: #f8f9fa; --text: #1a1a1a; /* etc */ }
 .theme-dark { --bg: #0a0a0a; --surface: #1a1a1a; --text: #ffffff; /* etc */ }
 ```
-**NEVER rely on just `:root` or `@media (prefers-color-scheme)` — evaluation system checks for class-based themes.**
+**NEVER rely on just `:root` or `@media (prefers-color-scheme)` — theming MUST be class-based.**
 4. **Semantic HTML:** `<main id="main-content">` element, **MANDATORY: Multiple `<section>` elements for major content blocks** (header, metrics, charts, etc.), skip-to-content link. Each distinct content area must be wrapped in semantic `<section>` tags.
-5. **Chart.js Requirements (EVALUATION CRITICAL):** MUST include `<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>` before closing `</head>`. **MANDATORY:** IMMEDIATELY after Chart.js script, add `<script>Chart.defaults.animation = false;</script>` (prevents animation glitches and is automatically checked by evaluation system). **MANDATORY CHART VALIDATION:** Every chart function MUST start with `if (typeof Chart === 'undefined') { console.error('Chart.js not loaded'); return; }`. **CHART ACCESSIBILITY:** Every canvas element MUST have `role="img"` and descriptive `aria-label` attributes. **CRITICAL CHART CONFIG:** Set `maintainAspectRatio: false`, `responsive: true`, and `plugins: { tooltip: { enabled: true } }` for accessibility. **NEVER disable tooltips** - evaluation system checks for enabled tooltips. **CHART RELIABILITY SYSTEM:** Use dedicated ChartManager pattern for bulletproof integration:
+5. **Chart.js Requirements:** MUST include `<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>` before closing `</head>`. **MANDATORY:** IMMEDIATELY after Chart.js script, add `<script>Chart.defaults.animation = false;</script>` (prevents animation glitches and blank charts in screenshots and PNG export). **MANDATORY CHART VALIDATION:** Every chart function MUST start with `if (typeof Chart === 'undefined') { console.error('Chart.js not loaded'); return; }`. **CHART ACCESSIBILITY:** Every canvas element MUST have `role="img"` and descriptive `aria-label` attributes. **CRITICAL CHART CONFIG:** Set `maintainAspectRatio: false`, `responsive: true`, and `plugins: { tooltip: { enabled: true } }` for accessibility. **NEVER disable tooltips** — they are how users read exact values on hover. **CHART RELIABILITY SYSTEM:** Use dedicated ChartManager pattern for bulletproof integration:
 ```javascript
 var ChartManager = {
   charts: new Map(),
@@ -129,8 +126,10 @@ Use `ChartManager.safeInit()` instead of raw `new Chart()`. **CRITICAL CHART CON
 ```
 This provides true component-level responsiveness beyond viewport media queries.
 7. **Print & Accessibility:** `@media print` styles, `@media (prefers-reduced-motion: reduce)` with disabled animations
-8. **Entrance Animations (MANDATORY):** Must include entrance animations via `.animate` classes, `data-reveal` attributes, or CSS `@keyframes`. **EVALUATION CRITICAL:** Animation presence is automatically detected and required.
+8. **Entrance Animations (MANDATORY):** MUST include entrance animations via `.animate` classes, `data-reveal` attributes, or CSS `@keyframes`.
 9. **JavaScript Functions:** `cycleTheme()`, `toggleMenu()`, top-level variables use `var` not `let`/`const`
+10. **Content Security Policy meta tag (copy the skeleton as-is, never loosen it):** The skeleton's `<meta http-equiv="Content-Security-Policy" ...>` MUST stay the first element after `<meta charset>`, unchanged. Never remove, reorder or relax it. The **only** permitted relaxation: a file that renders a Leaflet map adds `https://tile.openstreetmap.org` to `img-src` (exact tag in [references/libraries.md](references/libraries.md#leaflet)). Under this CSP the page cannot use `fetch`/XHR/WebSockets/beacons, external images or web fonts; scripts and styles may come only from the pinned jsDelivr files — so inline all data in the file. **Limits:** the CSP blocks exfiltration via fetch/XHR/beacon, but it cannot fully prevent exfiltration through page navigation (links, `location` changes) — never build links or redirects that carry page data to other sites.
+11. **Pinned CDN tags only:** Every `<script>`/`<link>` that loads a library MUST be copied verbatim from the Pinned Libraries table in [references/libraries.md](references/libraries.md#pinned-libraries) (jsDelivr, exact version, `integrity="sha384-…"`, `crossorigin="anonymous"`). No other CDN or library.
 
 **🔥 CRITICAL: Copy skeleton.md exactly → Replace "YOUR CONTENT HERE" with visualization content → Save file**
 
@@ -153,17 +152,16 @@ Users invoke this **mid-conversation** with Claude Code. Use the full conversati
 
 **MANDATORY FIRST STEP: Copy the complete skeleton from [references/skeleton.md](references/skeleton.md) — this includes all required elements (menu, theme system, CSS properties, semantic HTML, accessibility features). Never write HTML from scratch.**
 
-- Write ONE `.html` file to `~/Downloads/` (or user-specified path)
+- Write ONE `.html` file to the path the user specifies; if they don't specify one, write it to the current working directory
 - Filename: descriptive kebab-case, e.g., `q4-revenue-dashboard.html`, `team-roadmap-deck.html`
 - Start with skeleton.md template, add your content to the `<!-- YOUR CONTENT HERE -->` section
 - All custom styles in `<style>` after the skeleton's base styles
-- **CDN libraries are encouraged** — use the best tool for the job:
-  - **Tailwind CSS** — `https://cdn.tailwindcss.com` (utility-first styling, use freely)
-  - **Chart.js** — `https://cdn.jsdelivr.net/npm/chart.js` (bar, line, pie, radar, doughnut)
-  - **D3.js** — `https://cdn.jsdelivr.net/npm/d3@7` (complex/custom data viz, force graphs)
-  - **Mermaid** — `https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js` (flowcharts, sequence diagrams)
-  - **Three.js** — 3D when appropriate
-  - **Reveal.js** — full-featured slide engine when needed. **CRITICAL:** Must set `html, body { height: 100%; overflow: hidden; }` and give the `.reveal` container `height: 100%`. Config MUST use numeric dimensions: `Reveal.initialize({ width: 1280, height: 720, center: true, controls: false })` — NEVER use string percentages like `'100%'` which cause zero-height viewport and blank slides. **MANDATORY: Disable Reveal.js default controls** (`controls: false`) — the default `<` `>` arrow overlays are ugly. Instead, add a custom minimal bottom nav bar:
+- **CDN libraries: only the pinned ones.** Use a library from the **Pinned Libraries** table in [references/libraries.md](references/libraries.md#pinned-libraries) when it helps, and copy its tag from there verbatim (jsDelivr only, exact version, `integrity` + `crossorigin="anonymous"`). Never use another CDN, a version range, or an unlisted library. Available:
+  - **Chart.js** — bar, line, pie, radar, doughnut
+  - **D3.js** — complex/custom data viz, force graphs
+  - **Mermaid** — flowcharts, sequence diagrams
+  - **Three.js** — 3D when appropriate (ES module — use the `modulepreload` pattern in libraries.md)
+  - **Reveal.js** — full-featured slide engine when needed. Load `reveal.css` + `reveal.js` only — **never a Reveal theme CSS** (themes `@import` web fonts, which the CSP blocks); style slides with the skeleton's CSS variables and `var(--font-sans)`. **CRITICAL:** Must set `html, body { height: 100%; overflow: hidden; }` and give the `.reveal` container `height: 100%`. Config MUST use numeric dimensions: `Reveal.initialize({ width: 1280, height: 720, center: true, controls: false })` — NEVER use string percentages like `'100%'` which cause zero-height viewport and blank slides. **MANDATORY: Disable Reveal.js default controls** (`controls: false`) — the default `<` `>` arrow overlays are ugly. Instead, add a custom minimal bottom nav bar:
 ```html
 <nav class="slide-nav" aria-label="Slide navigation">
   <button onclick="prevSlide()" aria-label="Previous slide">
@@ -181,8 +179,8 @@ Users invoke this **mid-conversation** with Claude Code. Use the full conversati
 .slide-nav button:hover { opacity: 0.7; }
 .slide-counter { font-size: 12px; color: var(--text-secondary); font-weight: 400; min-width: 40px; text-align: center; opacity: 0.35; }
 ```
-  - **Leaflet** — maps and geospatial data (`https://unpkg.com/leaflet@1.9/dist/leaflet.js` + CSS). **Required for geographic data** — never hand-draw SVG continent shapes. Use OpenStreetMap tiles or a minimal tile provider.
-- SVG for icons and simple graphics — never use external image URLs unless user provides them
+  - **Leaflet** — maps and geospatial data (pinned CSS + JS). **Required for geographic data** — never hand-draw SVG continent shapes. Use OpenStreetMap tiles (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`) only, and only in map files add that host to the CSP `img-src` — see [references/libraries.md](references/libraries.md#leaflet). Use `L.circleMarker` / inline-SVG `L.divIcon`, not the default image marker.
+- SVG for icons and simple graphics — never use external image URLs (the CSP blocks them); embed a user-provided image as a `data:` URL
 - Prefer CSS animations over JS when possible
 
 See [references/libraries.md](references/libraries.md) for detailed CDN links, patterns, and tips.
@@ -200,14 +198,14 @@ Key highlights (consult reference for full details):
 **Theming System (CRITICAL):**
 - Use **class-based theming ONLY** — `<html class="theme-dark">` or `<html class="theme-light">`
 - Theme toggle changes html class: `document.documentElement.className = 'theme-' + newTheme`
-- **Never use `data-theme` attributes** — the evaluation system expects class-based themes
-- **Required CSS custom properties:** `--bg, --surface, --text, --accent, --border` (minimum set for evaluation compatibility)
+- **Never use `data-theme` attributes** — theming is class-based only (`cycleTheme()` and the chart patterns rely on it)
+- **Required CSS custom properties:** `--bg, --surface, --text, --accent, --border` at minimum; use the full set from requirement 1
 
 **Typography:**
-- **Inter font mandatory** — `https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap`
-- **MANDATORY font weight hierarchy:** h1 ≥ 700, h2 ≥ 600, h3 ≥ 500, body = 400 (critical evaluation requirement)
+- **System font stack mandatory** — `font-family: var(--font-sans)` as defined in the skeleton (`-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`). Never load web fonts (Google Fonts or any font URL) — the CSP blocks them.
+- **MANDATORY font weight hierarchy:** h1 ≥ 700, h2 ≥ 600, h3 ≥ 500, body = 400
 - -0.03em tracking on headings
-- **KOREAN TYPOGRAPHY EXCELLENCE:** For Korean content, use Noto Sans KR for body text with Inter for UI elements. Apply `line-height: 1.6` for Korean (vs 1.4 for Latin). Korean Medium weight maps to Western Regular (400). Include: `https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap`
+- **KOREAN TYPOGRAPHY EXCELLENCE:** For Korean content, `var(--font-sans)` already picks an installed Korean system font (Apple SD Gothic Neo, Pretendard, Malgun Gothic, Noto Sans KR) — load nothing extra. Apply `line-height: 1.6` for Korean (vs 1.4 for Latin) and `word-break: keep-all`. Korean Medium weight maps to Western Regular (400). Set `<html lang="ko">`.
 
 **Colors:**
 - Class-based theming only (NO @media prefers-color-scheme)
@@ -219,7 +217,7 @@ Key highlights (consult reference for full details):
 - **Icons:** Inline SVG only, never emojis. Lucide-style 24x24, stroke-based.
 - **Chart.js (MANDATORY PATTERNS):** `Chart.defaults.animation = false;` at top of script, destroy+recreate on theme toggle, explicit rgba() colors, tooltips always enabled, `maintainAspectRatio: false` on all chart options. **Accessibility: Wrap canvas in div with `role="img"` and descriptive `aria-label`**. **Guard pattern:** Use `chartsBuilt` flag — `onThemeChange()` must check `if (chartsBuilt)` before rebuilding. **Chart containers need min-height: 360px for substantial presence.**
 - **Chart.js customization:** Apply professional styling beyond defaults — custom padding (`layout: { padding: 30 }`), remove excessive gridlines (opacity ≤ 0.04), use rounded corners (`borderRadius: 4`), thoughtful color palettes that match theme. Chart containers need 12px border radius, 40px internal padding, and 360px minimum height for substantial presence. Avoid library defaults that look auto-generated.
-- **Typography hierarchy:** MANDATORY descending font-size scale: h1 > h2 > h3 > body text. **REQUIRED MINIMUMS:** h1: ≥3rem (48px), h2: ≥2rem (32px), h3: ≥1.5rem (24px), body: 1rem (16px). **EVALUATION CRITICAL:** Each heading level must be visibly smaller than the previous level with at least 0.5rem difference between levels. Example valid hierarchy: h1: 3rem, h2: 2.5rem, h3: 1.5rem, body: 1rem.
+- **Typography hierarchy:** MANDATORY descending font-size scale: h1 > h2 > h3 > body text. **REQUIRED MINIMUMS:** h1: ≥3rem (48px), h2: ≥2rem (32px), h3: ≥1.5rem (24px), body: 1rem (16px). Each heading level MUST be visibly smaller than the previous level with at least 0.5rem difference between levels. Example valid hierarchy: h1: 3rem, h2: 2.5rem, h3: 1.5rem, body: 1rem.
 - **Visual restraint:** No floating orbs, gradient borders, gradient text on headings, scale transforms, glow effects, decorative animations.
 - **Stat value colors:** Colored numbers must have semantic meaning (green/positive = good metric, red/negative = bad metric, accent = primary/neutral highlight). If no clear semantic meaning, use `var(--text)`. Never randomly colorize stat values. **For KPI grids with 4+ cards:** use at most 2 accent colors for values — `var(--accent)` for the single most important metric and `var(--text)` for all others. Reserve `var(--positive)`/`var(--negative)` only for delta indicators (arrows, percentages), not the main card value.
 - **Background atmosphere:** One subtle technique per file (radial gradient, noise texture, or dot grid). **Adapt the atmosphere to the content** — a game dashboard should feel different from a financial report. Adjust accent colors and gradient hues to match the subject matter.
@@ -239,7 +237,7 @@ Key highlights (consult reference for full details):
 - **Chart rebuilding:** Define `function onThemeChange() {}` for chart re-rendering on theme changes
 - **Mobile responsive:** Test all layouts at 375px viewport width — use CSS Grid `minmax(320px, 1fr)` for card grids
 
-**Evaluation Checkers Expect:**
+**Every file MUST satisfy:**
 - `cycleTheme()` function exists and works (changes html class)
 - `toggleMenu()` function exists and closes on outside clicks  
 - Top-level JS variables are declared with `var`
@@ -441,7 +439,7 @@ Chart slides in presentations MUST follow the same container standards as dashbo
   </div>
 </div>
 ```
-- **Use chart-container class** — maintains evaluation consistency across formats
+- **Use chart-container class** — keeps chart sizing consistent across formats
 - **Minimum height 400px** for slide charts — larger than dashboard charts for presentation readability
 - **maintainAspectRatio: false** — required for proper sizing in slide layouts
 
@@ -543,9 +541,11 @@ Use these when they add value. See [references/css-techniques.md](references/css
 
 **EVERY visualization MUST start from the skeleton.** Copy it, then add content.
 
-**Full skeleton code:** See [references/skeleton.md](references/skeleton.md) for the complete copy-paste HTML template with themes, print styles, Inter font, animations, menu, and hover effects.
+**Full skeleton code:** See [references/skeleton.md](references/skeleton.md) for the complete copy-paste HTML template with the CSP, themes, print styles, system font stack, animations, menu, and hover effects.
 
 The skeleton provides:
+- Content Security Policy meta tag (no network access except the pinned jsDelivr libraries)
+- System font stack in `--font-sans` (no web fonts)
 - Class-based dark/light theming (OS detection on first visit, localStorage persistence)
 - CSS @keyframes animations (fadeInUp, fadeIn, slideInLeft, slideInRight) + .animate/.delay-N classes
 - Scroll-reveal via data-reveal attribute + IntersectionObserver
@@ -788,6 +788,7 @@ function buildCharts() {
   var isDark = document.documentElement.className.includes('theme-dark');
   var textColor = isDark ? '#EDEDED' : '#0f172a';
   var gridColor = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.06)';
+  var fontFamily = getComputedStyle(document.documentElement).getPropertyValue('--font-sans').trim(); // system font stack
   
   // STEP 6: Create chart with proper options
   try {
@@ -799,7 +800,7 @@ function buildCharts() {
         plugins: {
           tooltip: { enabled: true }, // REQUIRED - never disable
           legend: { 
-            labels: { color: textColor, font: { family: 'Inter' } }
+            labels: { color: textColor, font: { family: fontFamily } }
           }
         },
         scales: {
@@ -864,8 +865,11 @@ document.addEventListener('click', function(e) {
    - [ ] `@media print` hides menu, shows all content?
    - [ ] `@media (prefers-reduced-motion: reduce)` present?
    - [ ] `.viz-menu` with toggle, theme, download, print?
-   - [ ] Correct font loaded? (Inter default, Noto Sans KR for Korean, etc.)
-   - [ ] Non-Latin content has appropriate CJK/RTL font?
+   - [ ] System font stack via `var(--font-sans)`, no web fonts loaded? (Korean: `lang="ko"`, `word-break: keep-all`)
+   - [ ] Non-Latin content has an appropriate system CJK/RTL font stack?
+   - [ ] CSP `<meta>` copied from the skeleton unchanged, directly after `<meta charset>`? (map tile exception only in Leaflet map files)
+   - [ ] Every CDN tag copied verbatim from the Pinned Libraries table (`integrity` + `crossorigin="anonymous"`)?
+   - [ ] No `fetch`/XHR, external images, external fonts or other CDNs?
    - [ ] Entrance animations via `.animate` classes (CSS @keyframes)?
    - [ ] Scroll sections use `data-reveal` (visible without JS)?
    - [ ] `.card:hover` has transform effect?

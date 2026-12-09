@@ -1,6 +1,6 @@
 ## Mandatory HTML Skeleton
 
-**EVERY visualization MUST start from this skeleton.** Copy it, then add content. This gives you themes, print styles, Inter font, animations, menu, and hover effects — all working out of the box.
+**EVERY visualization MUST start from this skeleton.** Copy it, then add content. This gives you the Content Security Policy, themes, print styles, the system font stack, animations, menu, and hover effects — all working out of the box.
 
 **Design philosophy: CSS-first, JS-minimal.** Animations use CSS `@keyframes` and `transition` (always reliable). JavaScript is only for: menu, theme toggle, scroll observer, number counters, and PNG download. No animation libraries required.
 
@@ -9,17 +9,18 @@
 <html lang="en" class="theme-dark">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YOUR TITLE HERE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- ADD LANGUAGE FONTS IF NEEDED: e.g. Noto Sans KR for Korean, Noto Sans JP for Japanese -->
-  <!-- <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"> -->
-  <!-- ADD CDN LIBRARIES HERE (Chart.js, Mermaid, etc.) -->
-  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <!-- FONTS: no web fonts. --font-sans (below) uses installed system fonts, including Korean (Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR). -->
+  <!-- ADD CDN LIBRARIES HERE — copy tags verbatim from the Pinned Libraries table in libraries.md (jsDelivr + integrity + crossorigin only) -->
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" integrity="sha384-UbfRVKN3/elS1r7JcK2FhmPP+KlJ4CvYwbyYD7tH+uTkbT9bNJr9eJeQ0FoFbAgz" crossorigin="anonymous"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { interpolate-size: allow-keywords; } /* Enable smooth height:auto transitions (Chrome 129+) */
+    :root {
+      interpolate-size: allow-keywords; /* Enable smooth height:auto transitions (Chrome 129+) */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
 
     /* ===== THEMES (class-based ONLY — no @media prefers-color-scheme) ===== */
     html.theme-dark {
@@ -38,10 +39,10 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg); color: var(--text);
       line-height: 1.6; -webkit-font-smoothing: antialiased;
-      letter-spacing: -0.01em; font-feature-settings: 'cv11', 'ss01';
+      letter-spacing: -0.01em;
       transition: background 0.3s, color 0.3s;
       scrollbar-gutter: stable;
     }
@@ -319,7 +320,9 @@
 - Keep all chart variables as `var` (not `let`/`const`) at script top level
 
 **Don't:**
-- Don't include Motion.js unless you specifically need spring physics
+- Don't remove, reorder or loosen the CSP `<meta>` tag (the only allowed change is the map tile exception in [libraries.md](libraries.md#leaflet))
+- Don't load any library, font, image or stylesheet from a URL that is not in the Pinned Libraries table of [libraries.md](libraries.md#pinned-libraries); embed user-provided images as `data:` URLs
+- Don't use `fetch()`, XHR, `navigator.sendBeacon()`, WebSockets or forms that submit anywhere — the CSP blocks them; inline all data in the file
 - Don't hide content via JS/CSS for animation — use `data-reveal` pattern instead
 - Don't use `let`/`const` for variables that might be referenced before declaration
 - Don't use `.finished` Promise chains for sequencing — use `setTimeout`

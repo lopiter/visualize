@@ -6,13 +6,9 @@
 
 **Rule: Content must ALWAYS be visible in CSS.** JavaScript adds `.visible` class for entrance animations. If JS fails, everything still shows.
 
-## CDN (Optional — only include when needed)
+## No Animation Libraries
 
-Motion.js is available for advanced spring physics but is NOT required:
-```html
-<!-- OPTIONAL: only include for spring physics or complex orchestration -->
-<script src="https://cdn.jsdelivr.net/npm/motion@12/dist/motion.js"></script>
-```
+Animations use CSS and a few lines of vanilla JS only. Do not load an animation library — none is in the Pinned Libraries table of [libraries.md](libraries.md#pinned-libraries).
 
 ## CSS Animations (Primary)
 
@@ -148,19 +144,16 @@ function goToSlide(n) {
 }
 ```
 
-## When to Use Motion.js (Optional)
+## Advanced Motion Without Libraries
 
-Only include Motion.js when you specifically need:
-- **Spring physics** — bouncy, organic-feeling animations
-- **Complex orchestration** — multiple elements with precise timing relationships
-- **Scroll-linked animations** — parallax, progress bars linked to scroll position
-
-For everything else, CSS is simpler and more reliable.
+- **Spring-like easing** — `cubic-bezier(0.34, 1.56, 0.64, 1)` on a CSS transition
+- **Orchestration** — CSS `animation-delay` / `nth-child` staggers; `setTimeout` for sequencing in JS
+- **Scroll-linked animations** — CSS `animation-timeline: scroll()` / `view()` where supported, with content visible by default
 
 ## Anti-Patterns
 
-- ❌ `Motion.animate().finished.then()` — Promise chain breaks silently if Motion API changes
-- ❌ `Motion.inView()` with `opacity: 0` in CSS — content invisible if JS fails
+- ❌ Animation Promise chains (`.finished.then()`) for sequencing — they break silently; use `setTimeout`
+- ❌ JS-driven reveals with `opacity: 0` in CSS — content invisible if JS fails
 - ❌ `let` declarations for chart variables called before initialization — use `var` for variables referenced across function hoisting boundaries
 - ❌ Complex stagger calculations in JS — use CSS `nth-child` delays instead
 - ❌ Hiding content by default and revealing via JS — content must be visible without JS

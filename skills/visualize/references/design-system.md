@@ -5,19 +5,21 @@ Apply these defaults. They are opinionated and tested — override only when use
 ### Design Notes
 - **Use inline SVG for icons, NOT emojis.** Simple path-based SVGs for a professional look. See the Icons section above.
 - **Chart.js charts MUST be destroyed and recreated on theme toggle** — not just CSS variable swaps. Colors are read at render time, so the chart must be rebuilt with new computed values.
-- **Chart.js: DISABLE default animation** — Add `Chart.defaults.animation = false;` before creating charts. Default animations cause charts to appear blank/broken in screenshots, Playwright tests, and initial renders. This is a recurring bug that caused "broken charts" in rounds 13-25.
+- **Chart.js: DISABLE default animation** — Add `Chart.defaults.animation = false;` before creating charts. Default animations cause charts to appear blank/broken in screenshots, Playwright tests, and initial renders. This is a recurring cause of "broken charts".
 - **Chart.js: Use explicit color values** — Don't concatenate CSS variable values with hex alpha suffixes (e.g., `c.remote + '18'`). Use explicit `rgba()` values instead: `'rgba(12, 206, 107, 0.15)'`.
 - **Chart.js: Don't use resetCanvas** — Just reuse the same canvas element. Destroy the old chart instance with `.destroy()` then create a new one on the same canvas.
 - **Chart.js: Build after layout is stable** — Use `window.addEventListener('load', ...)` with a short `setTimeout(200)` and trigger `window.dispatchEvent(new Event('resize'))` after building.
 
 ### Typography
-- **Primary font:** Inter via Google Fonts CDN — `https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap`
+- **Primary font: system font stack, no web fonts.** The skeleton defines it once as `--font-sans` and applies it with `body { font-family: var(--font-sans); }`:
+  `-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
+  Never load fonts from Google Fonts or any other URL — the CSP (`font-src data:`) blocks them.
 - **Professional letter-spacing (Apple/Stripe-inspired):**
   - **Hero headings (h1):** `letter-spacing: -0.03em` — tight like Apple keynote titles
   - **Section headings (h2-h3):** `letter-spacing: -0.02em`
   - **Body text:** `letter-spacing: -0.011em` for refined readability
   - **Labels/caps:** `letter-spacing: 0.05em` for small uppercase text
-  - **Font features:** `font-feature-settings: 'cv11', 'ss01';` for Inter's stylistic alternates
+  - **Font features:** none required — system fonts render well with default settings
 - **Font-weight hierarchy (Stripe-inspired):**
   - **h1:** `font-weight: 700` (bold, not 800 — optically cleaner at large sizes)
   - **h2:** `font-weight: 600` (semibold)
@@ -26,31 +28,30 @@ Apply these defaults. They are opinionated and tested — override only when use
   - **Labels:** `font-weight: 500` (medium)
 - **Text colors (Vercel-inspired):** Never pure white. Use `#ededed` or `var(--text)` which maps to `#f5f5f7` in dark mode. Secondary text at 60% opacity feel (`#888` or `var(--text-secondary)`)
 - **NO gradient text on headings** — use solid colors only. Gradient text looks cheap at scale.
-- **Multilingual support:** When content includes non-Latin text (Korean, Japanese, Chinese, etc.), add the appropriate Google Fonts:
-  - **Korean:** Noto Sans KR — `https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap`
-  - **Japanese:** Noto Sans JP — `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap`
-  - **Chinese (Simplified):** Noto Sans SC — `https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&display=swap`
-  - **Arabic:** Noto Sans Arabic — `https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800;900&display=swap`
-  - Set `font-family: 'Noto Sans KR', 'Inter', sans-serif;` (CJK font first, then Inter fallback for numbers/Latin)
+- **Multilingual support:** Use installed system fonts — never load a web font.
+  - **Korean:** already covered by `--font-sans` (Apple SD Gothic Neo, Pretendard, Malgun Gothic, Noto Sans KR). Use `line-height: 1.6`–`1.7` for Korean body text and `word-break: keep-all` so words don't break mid-syllable-block.
+  - **Japanese:** prepend `"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP"` to `--font-sans`
+  - **Chinese (Simplified):** prepend `"PingFang SC", "Microsoft YaHei", "Noto Sans SC"`
+  - **Arabic:** prepend `"Geeza Pro", "Segoe UI", "Noto Sans Arabic", Tahoma` and set `dir="rtl"`
   - Set `<html lang="ko">` (or appropriate language code)
-- **Custom fonts:** When the user requests a specific font or vibe:
-  - **Serif/editorial:** Lora, Playfair Display, Source Serif Pro
-  - **Monospace/code:** JetBrains Mono, Fira Code, Source Code Pro
-  - **Display/creative:** Space Grotesk, Outfit, Sora, Poppins
-  - **Handwritten:** Caveat, Patrick Hand
-  - Always load via Google Fonts CDN: `https://fonts.googleapis.com/css2?family=FONTNAME:wght@WEIGHTS&display=swap`
-  - Update the `--font-primary` CSS var and `body { font-family: ... }` accordingly
+- **Custom fonts:** When the user requests a specific font or vibe, pick a system font stack that matches:
+  - **Serif/editorial:** `ui-serif, "Iowan Old Style", "Apple Garamond", Georgia, "Noto Serif KR", "Times New Roman", serif`
+  - **Monospace/code:** `ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`
+  - **Rounded/display:** `ui-rounded, "SF Pro Rounded", var(--font-sans)`
+  - If the user supplies a font file, embed it as a base64 `data:` URL in `@font-face` (the only font source the CSP allows)
+  - Override `--font-sans` (or add a `--font-heading` var) instead of hardcoding `font-family` everywhere
 - **Light mode text optimization:** Use softer text colors, not harsh black:
   - Primary text: `#1a1a1a` (not #000000) for better readability
   - Secondary text: `#666666` for proper hierarchy
   - Never pure black text on white backgrounds - it's too harsh
 - **Font detection:** Infer the right font from context:
-  - Korean/Japanese/Chinese content → auto-add Noto Sans KR/JP/SC
-  - Code-heavy content (cheat sheets) → add JetBrains Mono for code blocks
+  - Korean content → `--font-sans` as is, plus the Korean line-height / `word-break: keep-all` rules above
+  - Japanese/Chinese content → prepend the matching system fonts listed above
+  - Code-heavy content (cheat sheets) → system monospace stack for code blocks
   - Formal/editorial content → consider a serif font for headings
-  - Playful/creative content → consider display fonts
-- **Monospace:** JetBrains Mono or system `'SF Mono', 'Fira Code', 'Consolas', monospace`
-- **Fallback:** `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
+  - Playful/creative content → consider the rounded system stack
+- **Monospace:** system `ui-monospace, 'SF Mono', Menlo, Consolas, monospace`
+- **Fallback:** the `--font-sans` stack ends in `Arial, sans-serif`, so no extra fallback is needed
 - **Type scale (dramatic):** Make hero titles bigger, body should breathe more — 14 → 16 → 20 → 25 → 31 → 39 → 49px
 - **Line-height:** 1.5–1.7 for body, 1.1 for headings (tight for professional feel)
 - **Max line width:** 65–75 characters for readability
