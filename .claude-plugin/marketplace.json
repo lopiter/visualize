@@ -1,24 +1,23 @@
 {
-  "name": "careerhackeralex",
+  "name": "lolopiter",
   "owner": {
-    "name": "Career Hacker Alex",
-    "email": "careerhackeralex@gmail.com"
+    "name": "Lopiter"
   },
   "metadata": {
-    "description": "Visualization skills for Claude Code",
-    "version": "0.4.0"
+    "description": "Security-hardened visualization skills for Claude Code",
+    "version": "0.5.0"
   },
   "plugins": [
     {
       "name": "visualize",
       "source": "./",
-      "description": "Create beautiful, self-contained HTML visualizations from any content or idea. Slide decks, dashboards, infographics, flowcharts, timelines, and more.",
-      "version": "0.4.0",
+      "description": "Create self-contained HTML visualizations — slide decks, dashboards, infographics, flowcharts, timelines — with pinned, SRI-verified jsDelivr libraries, a strict CSP and system fonts. Fork of careerhackeralex/visualize (MIT).",
+      "version": "0.5.0",
       "author": {
-        "name": "Career Hacker Alex"
+        "name": "lolopiter"
       },
       "license": "MIT",
-      "keywords": ["visualization", "html", "slides", "dashboard", "infographic", "design"],
+      "keywords": ["visualization", "html", "slides", "dashboard", "infographic", "design", "csp", "sri"],
       "category": "document-creation"
     }
   ]

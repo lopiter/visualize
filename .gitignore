@@ -8,21 +8,13 @@ Thumbs.db
 *.swp
 *.swo
 
-# Generated outputs (examples are checked in manually)
+# Generated visualizations and verification samples (never committed)
 *.html
-!assets/templates/*.html
-!examples/*.html
+*.png
 
-# Eval results (local only)
-eval/eval-results.md
-
-# Pipeline dependencies
-eval/pipeline/node_modules/
-eval/pipeline/package-lock.json
-
-# Round generated outputs and screenshots (large binary files)
-eval/rounds/*/generated/
-eval/rounds/*/screenshots/
+# Local verification tooling (Playwright etc.)
+node_modules/
+package-lock.json
 
 # Research (internal)
 research/

@@ -1,13 +1,12 @@
 {
   "name": "visualize",
-  "description": "Create beautiful, self-contained HTML visualizations from any content or idea. Use for slide decks, dashboards, infographics, flowcharts, timelines, cheat sheets, posters, and more.",
-  "version": "0.4.0",
+  "description": "Create self-contained HTML visualizations — slide decks, dashboards, infographics, flowcharts, timelines, cheat sheets, posters — with pinned, SRI-verified jsDelivr libraries, a strict Content Security Policy and system fonts. Fork of careerhackeralex/visualize (MIT).",
+  "version": "0.5.0",
   "author": {
-    "name": "careerhackeralex",
-    "email": "careerhackeralex@gmail.com"
+    "name": "lolopiter"
   },
-  "homepage": "https://github.com/careerhackeralex/visualize",
-  "repository": "https://github.com/careerhackeralex/visualize",
+  "homepage": "https://github.com/lolopiter/visualize",
+  "repository": "https://github.com/lolopiter/visualize",
   "license": "MIT",
-  "keywords": ["visualization", "html", "slides", "dashboard", "infographic", "design"]
+  "keywords": ["visualization", "html", "slides", "dashboard", "infographic", "design", "csp", "sri"]
 }

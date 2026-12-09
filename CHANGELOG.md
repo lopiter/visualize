@@ -3,6 +3,27 @@
 All notable changes to the Visualize plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## v0.5.0 — Security Hardening (lolopiter fork)
+
+Fork of careerhackeralex/visualize v0.4.0 (commit 3010770).
+
+### Security
+- Removed the instruction to auto-open generated files with a shell command; Claude now only reports a `file://` link
+- Default save path is the user's path, else the current working directory (was `~/Downloads/`)
+- `cdn.jsdelivr.net` is the only allowed CDN host; every library is pinned to an exact version and loaded with SRI (`integrity="sha384-…"` + `crossorigin="anonymous"`), hashes computed from the real files
+- Pinned: chart.js 4.4.7, html-to-image 1.11.11, d3 7.9.2, mermaid 11.17.2, reveal.js 5.2.1 (core CSS + JS), three 0.170.0 (ES module via `modulepreload`), leaflet 1.9.4 — listed once in the Pinned Libraries table of `references/libraries.md`
+- Strict Content Security Policy meta tag in the skeleton (`default-src 'none'`, `connect-src 'none'`, images/fonts `data:` only); only Leaflet map files may add `https://tile.openstreetmap.org` to `img-src`
+
+### Removed
+- Tailwind CDN, Motion.js, unpkg Leaflet URL, Reveal.js theme CSS (it `@import`s web fonts the CSP blocks)
+- Google Fonts (Inter, Noto Sans) — replaced by the system font stack in `--font-sans`
+- Eval system: `eval/`, `references/eval.md`, `docs/plans/`, `examples/`, `references/anthropic-skill-guide-notes.md`, and the "EVALUATION CRITICAL" wording in SKILL.md (the requirements themselves are kept as plain MUST rules)
+
+### Changed
+- SKILL.md description triggers only on explicit "visualize" / HTML-output requests
+- Marketplace renamed to `lolopiter`; versions unified to 0.5.0 (SKILL.md frontmatter was 0.3.0)
+- Chart.js examples use the `--font-sans` stack instead of `'Inter'`
+
 ## v0.3.0 — Eval Maturity
 
 ### Added
