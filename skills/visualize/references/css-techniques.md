@@ -1,4 +1,4 @@
-# Round 2: Advanced CSS & HTML Techniques for Stunning Visualizations
+# Advanced CSS & HTML Techniques for Stunning Visualizations
 
 > Compiled 2026-02-25. Every snippet is self-contained and production-ready.
 

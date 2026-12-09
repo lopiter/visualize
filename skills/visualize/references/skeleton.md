@@ -277,11 +277,12 @@
     }
 
     // === Download PNG ===
+    // The filter skips the menu and Leaflet map tiles: html-to-image would fetch() each tile, which connect-src 'none' blocks.
     async function downloadImage() {
       var menu = document.querySelector('.viz-menu');
       menu.style.display = 'none';
       try {
-        var url = await htmlToImage.toPng(document.body, { quality: 1, pixelRatio: 2, filter: function(n) { return !n.classList || !n.classList.contains('viz-menu'); } });
+        var url = await htmlToImage.toPng(document.body, { quality: 1, pixelRatio: 2, filter: function(n) { return !n.classList || !(n.classList.contains('viz-menu') || n.classList.contains('leaflet-tile-pane')); } });
         var a = document.createElement('a'); a.href = url;
         a.download = document.title.replace(/\s+/g, '-').toLowerCase() + '.png'; a.click();
       } catch(e) { console.error('Download failed:', e); }

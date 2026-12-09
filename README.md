@@ -107,7 +107,7 @@ git clone https://github.com/lolopiter/visualize.git
 
 # Claude Code auto-discovers plugins with .claude-plugin/plugin.json
 # Just open Claude Code in the cloned directory, or add it as a plugin dir:
-claude plugin install --plugin-dir /path/to/visualize
+claude --plugin-dir /path/to/visualize
 ```
 
 ## Usage

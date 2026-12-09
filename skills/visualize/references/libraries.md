@@ -239,6 +239,7 @@ A file that renders a Leaflet map — and **only** such a file — replaces the 
 
 - Use tiles from `https://tile.openstreetmap.org/{z}/{x}/{y}.png` only (no other tile provider, no `{s}` subdomains) and keep the OpenStreetMap attribution.
 - Use vector markers (`L.circleMarker`) or `L.divIcon` with inline SVG. Leaflet's default `L.marker` icon and the layers control load PNG images from the CDN, which `img-src` blocks.
+- **PNG export:** keep the skeleton's `downloadImage()` filter, which skips `.leaflet-tile-pane`. html-to-image would otherwise `fetch()` every tile, which `connect-src 'none'` blocks, and the export fails. The PNG shows markers, shapes and labels without the base map; Print / PDF still includes the tiles. Never add the tile host to `connect-src`.
 
 ### When to Use
 - Location data visualization

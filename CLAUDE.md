@@ -55,7 +55,7 @@ git clone https://github.com/lolopiter/visualize.git
 ## Working on This Repo
 
 When editing skills/visualize/SKILL.md:
-- Keep it under **5,000 words** where possible (Anthropic best practice for progressive disclosure)
+- Keep it under **5,000 words** (Anthropic best practice for progressive disclosure). Known debt: SKILL.md is ~7,100 words (v0.4.0 was ~6,650) — trim by moving detail to references/
 - Move detailed specs to `skills/visualize/references/` and link from SKILL.md
 - YAML frontmatter must have `name` and `description`; the description only triggers on explicit "visualize" / HTML-output requests
 

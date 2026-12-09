@@ -443,7 +443,7 @@ The settings/export dropdown MUST look polished:
 ```
 
 ### Entrance Animations (Mandatory for All Files)
-Every file MUST have subtle entrance animations. Static-feeling pages score low on interactivity. Use CSS-only `@keyframes` on page load:
+Every file MUST have subtle entrance animations — static-feeling pages are not acceptable. Use CSS-only `@keyframes` on page load:
 ```css
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(12px); }
