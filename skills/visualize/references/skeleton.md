@@ -236,16 +236,17 @@
     // === Theme (class-based, OS detection on first visit) ===
     var savedTheme = localStorage.getItem('viz-theme');
     var currentTheme = savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    function applyTheme(t) {
+    function applyTheme(t, isInitial) {
       document.documentElement.className = 'theme-' + t;
       document.getElementById('themeIcon').textContent = t === 'dark' ? '🌙' : '☀️';
       document.getElementById('themeLabel').textContent = t === 'dark' ? 'Dark' : 'Light';
       localStorage.setItem('viz-theme', t);
       currentTheme = t;
-      if (typeof onThemeChange === 'function') onThemeChange();
+      if (!isInitial && typeof onThemeChange === 'function') onThemeChange();
     }
     function cycleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
-    applyTheme(currentTheme);
+    // Initial apply skips onThemeChange: the scripts below have not run yet (their vars are still undefined). Build charts on DOMContentLoaded/load.
+    applyTheme(currentTheme, true);
 
     // === Scroll Reveal (adds .reveal then .visible — content visible without JS) ===
     document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('reveal'));

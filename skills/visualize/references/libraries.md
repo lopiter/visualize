@@ -204,7 +204,9 @@ graph TD
 **No theme CSS.** Reveal.js theme files (`white.css`, `black.css`, …) load web fonts and are not allowed (see the rules above). Write slide typography and colors in your own `<style>` with the skeleton's CSS variables, for example:
 
 ```css
-.reveal { font-family: var(--font-sans); color: var(--text); background: var(--bg); }
+html, body, main { height: 100%; overflow: hidden; } /* the skeleton's <main> wrappers sit between body and .reveal */
+.reveal-viewport { background: var(--bg); color: var(--text); } /* reveal.css hardcodes #fff/#000 here; a theme used to override it */
+.reveal { height: 100%; font-family: var(--font-sans); color: var(--text); background: var(--bg); }
 .reveal h1, .reveal h2, .reveal h3 { color: var(--text); letter-spacing: -0.03em; line-height: 1.1; }
 .reveal .slides section { text-align: left; }
 ```

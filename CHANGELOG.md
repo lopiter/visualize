@@ -24,6 +24,10 @@ Fork of careerhackeralex/visualize v0.4.0 (commit 3010770).
 - Marketplace renamed to `lolopiter`; versions unified to 0.5.0 (SKILL.md frontmatter was 0.3.0)
 - Chart.js examples use the `--font-sans` stack instead of `'Inter'`
 
+### Fixed (found by the v0.5.0 Playwright verification; both bugs came from upstream)
+- Skeleton: the initial `applyTheme()` no longer calls `onThemeChange()`. It ran before the author's scripts, so a chart builder that used `ChartManager` threw, aborted the rest of the script and left the dashboard without charts
+- Reveal.js: the height chain now includes `main` (the skeleton's `<main>` wrappers made `.reveal` 0 px tall, so every slide was blank), and `.reveal-viewport` takes `--bg`/`--text`, replacing the white the removed theme CSS used to override
+
 ## v0.3.0 — Eval Maturity
 
 ### Added
