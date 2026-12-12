@@ -7,8 +7,10 @@ Every visualization MUST include a hamburger menu in the top-right corner with t
 
 ## Required CDN
 
+Copied verbatim from the Pinned Libraries table in [libraries.md](libraries.md#pinned-libraries):
+
 ```html
-<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" integrity="sha384-UbfRVKN3/elS1r7JcK2FhmPP+KlJ4CvYwbyYD7tH+uTkbT9bNJr9eJeQ0FoFbAgz" crossorigin="anonymous"></script>
 ```
 
 ## Complete Menu Implementation
@@ -199,7 +201,8 @@ async function downloadImage() {
       quality: 1,
       pixelRatio: 2, // 2x for retina quality
       cacheBust: true,
-      filter: (node) => !node.classList?.contains('viz-menu'),
+      // skip the menu and Leaflet tiles (html-to-image would fetch() tiles; the CSP's connect-src 'none' blocks that)
+      filter: (node) => !node.classList?.contains('viz-menu') && !node.classList?.contains('leaflet-tile-pane'),
     });
 
     menu.style.display = '';

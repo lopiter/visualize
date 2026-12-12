@@ -1,4 +1,16 @@
-# ⚡ Visualize
+# ⚡ Visualize (security-hardened fork)
+
+> **Fork of [careerhackeralex/visualize](https://github.com/careerhackeralex/visualize) (MIT).** All credit for the original skill goes to Career Hacker Alex. This fork (v0.5.0) keeps the design system and minimizes what generated HTML can load or leak.
+
+### Security changes in this fork
+
+- **No auto-open** — Claude reports a `file://` link and never runs a shell command to open the file. Default save path: your path, else the current working directory (not `~/Downloads/`).
+- **One CDN, pinned + SRI** — only `cdn.jsdelivr.net`, exact versions, every `<script>`/`<link>` with `integrity="sha384-…"` and `crossorigin="anonymous"`. Hashes were computed from the real files and are listed once in [`references/libraries.md`](skills/visualize/references/libraries.md#pinned-libraries).
+- **Removed dependencies** — Tailwind CDN, Motion.js, unpkg Leaflet, Reveal.js theme CSS (it pulls web fonts), Google Fonts.
+- **Strict Content Security Policy** in every output — `default-src 'none'`, no `fetch`/XHR/beacon (`connect-src 'none'`), images only `data:`/`blob:`, fonts only `data:`. The only exception: Leaflet map files may load OpenStreetMap tiles. (A CSP cannot fully prevent exfiltration through page navigation.)
+- **System fonts** — `-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", …` instead of Inter/Noto from Google Fonts.
+- **Narrower trigger** — the skill only activates on explicit "visualize" or HTML-output requests ("HTML 시각화", "HTML 대시보드", "HTML 슬라이드", …).
+- **Eval tooling and example files removed** from the repo (history is untouched).
 
 **Turn any idea into a beautiful HTML visualization — with one prompt.**
 
@@ -62,74 +74,68 @@ Every visualization includes:
 - 📦 **Single file** — everything inline, zero dependencies beyond optional CDN libraries
 - ♿ **Accessible** — semantic HTML, WCAG AA contrast
 
-### CDN Libraries (optional, used when beneficial)
+### CDN Libraries (optional, pinned, SRI-verified, jsDelivr only)
 
-- [Chart.js](https://www.chartjs.org/) — beautiful charts with zero config
-- [D3.js](https://d3js.org/) — complex custom data visualizations
-- [Mermaid](https://mermaid.js.org/) — diagrams from text definitions
-- [Three.js](https://threejs.org/) — 3D visualizations
-- [Leaflet](https://leafletjs.com/) — interactive maps
-- [Reveal.js](https://revealjs.com/) — full-featured slide engine
+- [Chart.js](https://www.chartjs.org/) 4.4.7 — beautiful charts with zero config
+- [D3.js](https://d3js.org/) 7.9.2 — complex custom data visualizations
+- [Mermaid](https://mermaid.js.org/) 11.17.2 — diagrams from text definitions
+- [Three.js](https://threejs.org/) 0.170.0 — 3D visualizations
+- [Leaflet](https://leafletjs.com/) 1.9.4 — interactive maps
+- [Reveal.js](https://revealjs.com/) 5.2.1 — full-featured slide engine (core CSS/JS only, no theme CSS)
+- [html-to-image](https://github.com/bubkoo/html-to-image) 1.11.11 — PNG export from the menu
 
 ## Installation
 
 ### Claude Code Plugin (recommended)
 
-```bash
-# Step 1: Add the marketplace (one-time)
-claude plugin marketplace add careerhackeralex/visualize
+Inside Claude Code:
 
-# Step 2: Install the plugin
-claude plugin install visualize@careerhackeralex
+```
+/plugin marketplace add lopiter/visualize
+/plugin install visualize@lopiter
 ```
 
-To update later:
-```bash
-claude plugin update visualize@careerhackeralex
-```
+If the original plugin is installed, remove it first: `/plugin uninstall visualize@careerhackeralex`.
+
+To update later: `/plugin update visualize@lopiter`
 
 ### Manual Installation
 
 ```bash
 # Clone the repo
-git clone https://github.com/careerhackeralex/visualize.git
+git clone https://github.com/lopiter/visualize.git
 
 # Claude Code auto-discovers plugins with .claude-plugin/plugin.json
 # Just open Claude Code in the cloned directory, or add it as a plugin dir:
-claude plugin install --plugin-dir /path/to/visualize
+claude --plugin-dir /path/to/visualize
 ```
 
 ## Usage
 
-Once installed, just ask Claude Code to visualize anything:
+Once installed, ask Claude Code explicitly to visualize something or for an HTML output:
 
 ```
-"Create a presentation about our Q4 results"
-"Visualize this data as a dashboard: [paste CSV/JSON]"
-"Make an infographic summarizing this article: [paste URL]"
-"Show me a flowchart of our deployment process"
-"Create a timeline of AI milestones"
+"Visualize our Q4 results as an HTML slide deck"
+"Visualize this data as an HTML dashboard: [paste CSV/JSON]"
+"이 기사를 HTML 인포그래픽으로 만들어줘: [paste URL]"
+"배포 프로세스를 HTML 시각화로 보여줘"
+"Visualize a timeline of AI milestones"
 ```
 
-The skill triggers automatically on visualization-related requests.
-
-## Examples
-
-See the [`examples/`](examples/) directory for sample outputs.
+The skill triggers only on explicit "visualize" / HTML-output requests — generic "make a deck" or "show me a dashboard" requests don't activate it.
 
 ## Project Structure
 
 ```
 visualize/
 ├── .claude-plugin/
-│   └── plugin.json             # Plugin manifest
+│   ├── plugin.json             # Plugin manifest
+│   └── marketplace.json        # Marketplace "lopiter"
 ├── skills/
 │   └── visualize/
 │       ├── SKILL.md            # Core skill instructions
-│       └── references/         # Design system, skeleton, patterns
-├── examples/                   # 15 sample HTML outputs
-├── eval/                       # Quality assurance & eval loop
-├── research/                   # Design research notes
+│       └── references/         # Pinned libraries, skeleton (CSP), design system, patterns
+├── CHANGELOG.md
 ├── CLAUDE.md                   # Claude Code context file
 ├── README.md                   # This file
 └── LICENSE                     # MIT
@@ -139,22 +145,16 @@ visualize/
 
 1. You describe what you want to visualize
 2. Claude Code reads the skill instructions (design system, patterns, best practices)
-3. It generates a single `.html` file with inline CSS/JS
-4. Open in any browser — done
+3. It generates a single `.html` file with inline CSS/JS, a strict CSP, and only pinned jsDelivr libraries
+4. Claude gives you a `file://` link — open it in any browser
 
 The skill encodes professional design knowledge (typography scales, color theory, spacing rhythm, animation best practices) so every output looks polished without manual design work.
 
 ## Contributing
 
-We use a systematic evaluation loop to improve quality:
+Changes go through a pull request and must pass the verification in [`CLAUDE.md`](CLAUDE.md#working-on-this-repo): allowed hosts only, no forbidden patterns, SRI on every CDN tag (re-hashed from the live files), and sample outputs that load over `file://` with zero CSP violations and zero JS errors.
 
-1. **Generate** — run test cases from `eval/stress-tests.md`
-2. **Evaluate** — score outputs using the 8-dimension rubric
-3. **Fix the skill** — update `SKILL.md` or references (not individual outputs)
-4. **Re-evaluate** — verify the fix works across test cases
-5. **Ship** when overall score ≥ 9.0 with no dimension below 8
-
-See [`eval/LOOP.md`](eval/LOOP.md) for the full methodology.
+Upstream changes are never synced automatically: review the diff, cherry-pick what fits the security model, and re-run the verification.
 
 ### Quality Bar
 
@@ -168,10 +168,12 @@ The bar is not "good for AI-generated." The bar is **"good, period."**
 
 ## License
 
-MIT — use it however you want.
+MIT — see [LICENSE](LICENSE). Original copyright © 2025 SangHyeon (Alex) Ahn; fork changes © 2026 Lopiter.
 
 ## Credits
 
-Built by [Career Hacker Alex](https://youtube.com/@CareerHackerAlex) (커리어해커 알렉스)
+Original skill built by [Career Hacker Alex](https://youtube.com/@CareerHackerAlex) (커리어해커 알렉스) — [careerhackeralex/visualize](https://github.com/careerhackeralex/visualize).
 
 기술로 선한영향력을 만들고 싶습니다 — Create positive impact through technology.
+
+Security-hardened fork maintained by [lopiter](https://github.com/lopiter).
