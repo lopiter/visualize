@@ -3,7 +3,7 @@
 All notable changes to the Visualize plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
-## v0.5.0 — Security Hardening (lolopiter fork)
+## v0.5.0 — Security Hardening (lopiter fork)
 
 Fork of careerhackeralex/visualize v0.4.0 (commit 3010770).
 
@@ -21,7 +21,7 @@ Fork of careerhackeralex/visualize v0.4.0 (commit 3010770).
 
 ### Changed
 - SKILL.md description triggers only on explicit "visualize" / HTML-output requests
-- Marketplace renamed to `lolopiter`; versions unified to 0.5.0 (SKILL.md frontmatter was 0.3.0)
+- Marketplace renamed to `lopiter`; versions unified to 0.5.0 (SKILL.md frontmatter was 0.3.0)
 - Chart.js examples use the `--font-sans` stack instead of `'Inter'`
 
 ### Fixed (found by the v0.5.0 Playwright verification; both bugs came from upstream)

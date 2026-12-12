@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This is **lolopiter/visualize** — a security-hardened fork of [careerhackeralex/visualize](https://github.com/careerhackeralex/visualize) (MIT). It is a Claude Code plugin that turns any idea, data, or content into a self-contained HTML visualization. The plugin is Markdown only: Claude Code loads `skills/visualize/` (no hooks, MCP servers or commands).
+This is **lopiter/visualize** — a security-hardened fork of [careerhackeralex/visualize](https://github.com/careerhackeralex/visualize) (MIT). It is a Claude Code plugin that turns any idea, data, or content into a self-contained HTML visualization. The plugin is Markdown only: Claude Code loads `skills/visualize/` (no hooks, MCP servers or commands).
 
 ## Repo Structure
 
@@ -8,7 +8,7 @@ This is **lolopiter/visualize** — a security-hardened fork of [careerhackerale
 visualize/
 ├── .claude-plugin/
 │   ├── plugin.json           # Plugin manifest (name, version, author)
-│   └── marketplace.json      # Marketplace "lolopiter" listing the visualize plugin
+│   └── marketplace.json      # Marketplace "lopiter" listing the visualize plugin
 ├── skills/
 │   └── visualize/
 │       ├── SKILL.md           # Main skill file (loaded by Claude Code)
@@ -30,13 +30,13 @@ visualize/
 
 ```bash
 # Via Claude Code plugin system
-/plugin marketplace add lolopiter/visualize
-/plugin install visualize@lolopiter
+/plugin marketplace add lopiter/visualize
+/plugin install visualize@lopiter
 # If the original plugin is installed, remove it first:
 /plugin uninstall visualize@careerhackeralex
 
 # Or clone directly
-git clone https://github.com/lolopiter/visualize.git
+git clone https://github.com/lopiter/visualize.git
 ```
 
 ## Key Decisions

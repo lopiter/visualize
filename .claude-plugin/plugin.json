@@ -3,10 +3,10 @@
   "description": "Create self-contained HTML visualizations — slide decks, dashboards, infographics, flowcharts, timelines, cheat sheets, posters — with pinned, SRI-verified jsDelivr libraries, a strict Content Security Policy and system fonts. Fork of careerhackeralex/visualize (MIT).",
   "version": "0.5.0",
   "author": {
-    "name": "lolopiter"
+    "name": "lopiter"
   },
-  "homepage": "https://github.com/lolopiter/visualize",
-  "repository": "https://github.com/lolopiter/visualize",
+  "homepage": "https://github.com/lopiter/visualize",
+  "repository": "https://github.com/lopiter/visualize",
   "license": "MIT",
   "keywords": ["visualization", "html", "slides", "dashboard", "infographic", "design", "csp", "sri"]
 }

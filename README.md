@@ -91,19 +91,19 @@ Every visualization includes:
 Inside Claude Code:
 
 ```
-/plugin marketplace add lolopiter/visualize
-/plugin install visualize@lolopiter
+/plugin marketplace add lopiter/visualize
+/plugin install visualize@lopiter
 ```
 
 If the original plugin is installed, remove it first: `/plugin uninstall visualize@careerhackeralex`.
 
-To update later: `/plugin update visualize@lolopiter`
+To update later: `/plugin update visualize@lopiter`
 
 ### Manual Installation
 
 ```bash
 # Clone the repo
-git clone https://github.com/lolopiter/visualize.git
+git clone https://github.com/lopiter/visualize.git
 
 # Claude Code auto-discovers plugins with .claude-plugin/plugin.json
 # Just open Claude Code in the cloned directory, or add it as a plugin dir:
@@ -130,7 +130,7 @@ The skill triggers only on explicit "visualize" / HTML-output requests — gener
 visualize/
 ├── .claude-plugin/
 │   ├── plugin.json             # Plugin manifest
-│   └── marketplace.json        # Marketplace "lolopiter"
+│   └── marketplace.json        # Marketplace "lopiter"
 ├── skills/
 │   └── visualize/
 │       ├── SKILL.md            # Core skill instructions
@@ -176,4 +176,4 @@ Original skill built by [Career Hacker Alex](https://youtube.com/@CareerHackerAl
 
 기술로 선한영향력을 만들고 싶습니다 — Create positive impact through technology.
 
-Security-hardened fork maintained by [lolopiter](https://github.com/lolopiter).
+Security-hardened fork maintained by [lopiter](https://github.com/lopiter).

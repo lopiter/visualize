@@ -10,7 +10,7 @@ description: >
   Do not trigger for generic deck, slide or dashboard requests that do not ask for HTML.
 license: MIT
 metadata:
-  author: lolopiter
+  author: lopiter
   version: 0.5.0
   category: document-creation
   tags: [visualization, html, slides, dashboard, infographic]

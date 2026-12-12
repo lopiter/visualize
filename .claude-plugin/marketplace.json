@@ -1,5 +1,5 @@
 {
-  "name": "lolopiter",
+  "name": "lopiter",
   "owner": {
     "name": "Lopiter"
   },
@@ -14,7 +14,7 @@
       "description": "Create self-contained HTML visualizations — slide decks, dashboards, infographics, flowcharts, timelines — with pinned, SRI-verified jsDelivr libraries, a strict CSP and system fonts. Fork of careerhackeralex/visualize (MIT).",
       "version": "0.5.0",
       "author": {
-        "name": "lolopiter"
+        "name": "lopiter"
       },
       "license": "MIT",
       "keywords": ["visualization", "html", "slides", "dashboard", "infographic", "design", "csp", "sri"],
