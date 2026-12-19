@@ -3,6 +3,15 @@
 All notable changes to the Visualize plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## v0.6.0 — Content Outlines
+
+### Added
+- `references/content-outlines.md`: twelve outlines (PR or commit, repository, design doc, paper, concept, video, social post, community thread, single file, agent skill, curriculum, general) that set what to say and in what order when a page explains a source. Each has three depths (`Brief` by default; `Detailed` and `Full` go in closed `<details>`), plus writing rules (first sentence says what it is, one worked example, one diagram) and grounding rules (only what the source says, `(예시)` for invented values, `(추정)` for guesses, a closing "read / not read" line). Adapted from the `into` skill in jha0313/skills_repo (MIT)
+- SKILL.md points to it from Context Awareness, Process step 3 and the verify checklist
+
+### Fixed
+- Skeleton: closed `<details>` blocks were missing from Print / PDF. They are now opened on `beforeprint` and restored on `afterprint`; grouped accordions (`details[name]`) drop their name while printing so every item can open
+
 ## v0.5.0 — Security Hardening (lopiter fork)
 
 Fork of careerhackeralex/visualize v0.4.0 (commit 3010770).

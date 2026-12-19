@@ -1,7 +1,7 @@
 {
   "name": "visualize",
   "description": "Create self-contained HTML visualizations — slide decks, dashboards, infographics, flowcharts, timelines, cheat sheets, posters — with pinned, SRI-verified jsDelivr libraries, a strict Content Security Policy and system fonts. Fork of careerhackeralex/visualize (MIT).",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "author": {
     "name": "lopiter"
   },
