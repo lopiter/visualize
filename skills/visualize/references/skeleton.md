@@ -108,6 +108,7 @@
       .viz-menu, .reveal { display: revert; opacity: 1 !important; transform: none !important; }
       .card { break-inside: avoid; border: 1px solid #ddd; box-shadow: none; }
       * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      ::details-content { transition: none !important; block-size: auto !important; opacity: 1 !important; }
     }
     @page { margin: 1in; @bottom-center { content: "Page " counter(page); font-size: 9pt; color: #666; } }
 
@@ -289,6 +290,23 @@
       } catch(e) { console.error('Download failed:', e); }
       menu.style.display = '';
     }
+
+    // === Print: open every <details> so print/PDF shows all content, then restore ===
+    // Grouped accordions (details[name]) allow only one open item, so the name is removed while printing.
+    window.addEventListener('beforeprint', function() {
+      document.querySelectorAll('details').forEach(function(d) {
+        d.dataset.printState = (d.open ? '1' : '0') + '|' + (d.getAttribute('name') || '');
+        d.removeAttribute('name'); d.open = true;
+      });
+    });
+    window.addEventListener('afterprint', function() {
+      document.querySelectorAll('details[data-print-state]').forEach(function(d) {
+        var s = d.dataset.printState.split('|');
+        d.open = s[0] === '1';
+        if (s[1]) d.setAttribute('name', s[1]);
+        delete d.dataset.printState;
+      });
+    });
 
     // === Chart.js Pattern (use when file has Chart.js) ===
     // var chartsBuilt = false;

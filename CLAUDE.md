@@ -15,6 +15,7 @@ visualize/
 │       └── references/        # Detailed specs (progressive disclosure Level 3)
 │           ├── libraries.md   # Pinned Libraries table (versions + SRI hashes) — single source of truth
 │           ├── skeleton.md    # Mandatory HTML template (CSP meta, themes, menu, system fonts)
+│           ├── content-outlines.md # What to say and in what order when explaining a source (adapted from jha0313's `into`, MIT)
 │           ├── design-system.md
 │           ├── types.md
 │           ├── menu.md

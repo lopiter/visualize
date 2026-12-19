@@ -134,7 +134,7 @@ visualize/
 ├── skills/
 │   └── visualize/
 │       ├── SKILL.md            # Core skill instructions
-│       └── references/         # Pinned libraries, skeleton (CSP), design system, patterns
+│       └── references/         # Pinned libraries, skeleton (CSP), content outlines, design system, patterns
 ├── CHANGELOG.md
 ├── CLAUDE.md                   # Claude Code context file
 ├── README.md                   # This file
@@ -168,12 +168,14 @@ The bar is not "good for AI-generated." The bar is **"good, period."**
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Original copyright © 2025 SangHyeon (Alex) Ahn; fork changes © 2026 Lopiter.
+MIT — see [LICENSE](LICENSE). Original copyright © 2025 SangHyeon (Alex) Ahn; fork changes © 2026 Lopiter; content outlines © 2026 jha0313.
 
 ## Credits
 
 Original skill built by [Career Hacker Alex](https://youtube.com/@CareerHackerAlex) (커리어해커 알렉스) — [careerhackeralex/visualize](https://github.com/careerhackeralex/visualize).
 
 기술로 선한영향력을 만들고 싶습니다 — Create positive impact through technology.
+
+Content outlines (`skills/visualize/references/content-outlines.md`) are adapted from the [`into` skill](https://github.com/jha0313/skills_repo/tree/main/into) by jha0313 (MIT).
 
 Security-hardened fork maintained by [lopiter](https://github.com/lopiter).
